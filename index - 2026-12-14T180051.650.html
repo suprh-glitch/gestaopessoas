@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rede Nilo – Estrutura Organizacional</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F9E109">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Organograma Nilo">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{--amarelo:#F9E109;--azul:#0C2E84;--marinho:#072772;--vermelho:#A61309;--grafite:#333;--fundo:#F7F7F5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--grafite);min-height:100vh}
+header{background:var(--marinho);color:#fff;border-bottom:6px solid var(--amarelo);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(18px,2.4vw,28px);font-weight:700}
+header small{display:block;font-weight:400;opacity:.85;font-size:13px;margin-top:4px}
+header a.v{color:var(--amarelo);font-weight:700;text-decoration:none}
+.logo{height:58px;width:auto;border-radius:10px;display:block}
+main{max-width:1100px;margin:0 auto;padding:26px 18px 40px}
+footer{text-align:center;font-size:12px;color:#777;padding:18px}
+
+.intro{font-size:17px;margin-bottom:22px;color:#444}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:10px;background:#fff;border:2px solid var(--marinho);border-top:10px solid var(--amarelo);border-radius:14px;padding:26px 24px;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(7,39,114,.10);transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 26px rgba(7,39,114,.22);outline:none}
+.card svg{width:54px;height:54px}
+.card h2{font-size:24px;color:var(--marinho)}
+.card p{font-size:15px;line-height:1.45;color:#444}
+.card .go{margin-top:auto;align-self:flex-start;background:var(--amarelo);color:var(--marinho);font-weight:700;border-radius:8px;padding:9px 18px;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Estrutura Organizacional<small>Rede Nilo Supermercados · Barra do Garças-MT</small></h1>
+  <img class="logo" alt="Nilo Supermercado" src="icons/logo-nilo.png">
+</header>
+<main>
+  <p class="intro">Escolha o que deseja consultar:</p>
+  <div class="cards">
+    <a class="card" href="organograma.html">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#072772" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="6" width="20" height="12" rx="2" fill="#F9E109"/><rect x="4" y="44" width="16" height="12" rx="2"/><rect x="24" y="44" width="16" height="12" rx="2"/><rect x="44" y="44" width="16" height="12" rx="2"/><path d="M32 18v10M12 44v-8h40v8M32 28v16"/></svg>
+      <h2>Organograma</h2>
+      <p>Estrutura estratégica e a ramificação do Gerente de Operações. Toque em um cargo para abrir o descritivo.</p>
+      <span class="go">Abrir organograma ›</span>
+    </a>
+    <a class="card" href="descritivos.html">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#072772" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h26l12 12v40H14z" fill="#fff"/><path d="M40 6v12h12" fill="#F9E109"/><path d="M22 30h22M22 38h22M22 46h14"/></svg>
+      <h2>Descrição de cargos</h2>
+      <p>Grupos por área (Açougue, Padaria, Depósito…). Toque em um grupo para ver os cargos e abrir o descritivo em PDF.</p>
+      <span class="go">Ver descrições ›</span>
+    </a>
+  </div>
+</main>
+<footer>Rede Nilo Supermercados</footer>
+<script>
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
+</script>
+</body>
+</html>
