@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descrição de cargos – Rede Nilo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F9E109">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{--amarelo:#F9E109;--azul:#0C2E84;--marinho:#072772;--vermelho:#A61309;--grafite:#333;--fundo:#F7F7F5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--grafite);min-height:100vh}
+header{background:var(--marinho);color:#fff;border-bottom:6px solid var(--amarelo);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(18px,2.4vw,28px);font-weight:700}
+header small{display:block;font-weight:400;opacity:.85;font-size:13px;margin-top:4px}
+header a.v{color:var(--amarelo);font-weight:700;text-decoration:none}
+.logo{height:58px;width:auto;border-radius:10px;display:block}
+main{max-width:1100px;margin:0 auto;padding:26px 18px 40px}
+footer{text-align:center;font-size:12px;color:#777;padding:18px}
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+#qg{flex:1 1 240px;font:inherit;font-size:16px;padding:11px 14px;border:2px solid var(--marinho);border-radius:10px;background:#fff}
+.btn{display:inline-block;font:inherit;font-size:14px;font-weight:700;padding:10px 14px;border-radius:8px;border:2px solid var(--marinho);background:#fff;color:var(--marinho);cursor:pointer;text-align:center}
+.btn.pri{background:var(--amarelo)}
+.btn.perigo{border-color:var(--vermelho);color:var(--vermelho)}
+.aviso{font-size:13px;color:#666;margin-top:18px;line-height:1.4}
+#contg{font-size:14px;color:#555;margin:6px 0 14px}
+#listaG{display:block;max-width:820px}
+.no{margin-bottom:10px}
+.g{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:2px solid var(--marinho);border-top:8px solid var(--amarelo);border-radius:10px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.g .car{font-size:20px;color:var(--marinho);transition:transform .15s;flex:none}
+.no.on>.g .car{transform:rotate(90deg)}
+.g .gt{display:flex;flex-direction:column;gap:3px}
+.ram{margin:0 0 0 20px;padding:12px 0 2px 22px;border-left:3px solid var(--marinho)}
+.ram>.item,.ram>.vazio{position:relative}
+.ram>.item::before{content:'';position:absolute;left:-25px;top:22px;width:22px;border-top:3px solid var(--marinho)}
+.ram>.acg{margin:4px 0 8px}
+.item p.obj{font-size:13px;line-height:1.45;color:#444}
+.g:hover,.g:focus-visible{box-shadow:0 6px 16px rgba(7,39,114,.2);outline:none}
+.g b{font-size:18px;color:var(--marinho)}
+.g .n{font-size:13px;color:#555}
+.ov{position:fixed;inset:0;background:rgba(7,39,114,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:14px}
+.ov.on{display:flex}
+.md{background:#fff;border-top:8px solid var(--amarelo);border-radius:12px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.35);position:relative}
+.md h3{font-size:21px;color:var(--marinho);margin:0 30px 12px 0}
+.md .x{position:absolute;top:6px;right:10px;border:0;background:none;font-size:28px;line-height:1;color:#666;cursor:pointer;padding:4px 8px}
+.sub{font-size:13px;font-weight:700;color:var(--marinho);margin:-4px 0 10px}
+.vazio{color:#666;font-size:14px;margin-bottom:12px}
+.item{display:flex;flex-direction:column;gap:6px;border:2px solid #d9dbe3;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.item b{font-size:16px;color:#000}
+.item small{color:#666;font-size:12px}
+.ac{display:flex;gap:8px;flex-wrap:wrap}
+.item .ico{display:inline-flex;vertical-align:middle;margin-left:8px;width:22px;height:22px;border-radius:50%;background:var(--amarelo);border:2px solid var(--marinho);align-items:center;justify-content:center}
+.item .ico svg{width:12px;height:12px}
+.item.pend{background:#fafafa}
+.item.pend b{color:#555}
+a.btn{text-decoration:none}
+.fm label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;color:var(--marinho)}
+.fm input[type=text],.fm input[type=file]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--marinho);border-radius:8px;background:#fff}
+.fm .ac{margin-top:16px}
+.erro{color:var(--vermelho);font-size:13px;margin-top:8px;min-height:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Descrição de cargos<small>Rede Nilo Supermercados · <a class="v" href="index.html">‹ Início</a> · <a class="v" href="organograma.html">Organograma</a></small></h1>
+  <img class="logo" alt="Nilo Supermercado" src="icons/logo-nilo.png">
+</header>
+<main>
+  <div class="barra">
+    <input id="qg" type="search" placeholder="Buscar grupo ou descrição…" aria-label="Buscar grupo ou descrição" autocomplete="off">
+    <button class="btn pri" id="novoG" type="button">+ Cadastrar grupo</button>
+    <button class="btn pri" id="novoD" type="button">+ Cadastrar descrição</button>
+  </div>
+  <div class="barra">
+    <button class="btn" id="exp" type="button">Exportar backup</button>
+    <label class="btn">Importar backup<input type="file" id="imp" accept="application/json,.json" hidden></label>
+  </div>
+  <div id="contg"></div>
+  <div id="listaG"></div>
+  <p class="aviso">Os grupos por área e seus cargos vêm do organograma; o descritivo aparece com a prancheta quando o PDF já foi elaborado. Os grupos e descrições que você cadastrar aqui ficam salvos <b>neste aparelho e navegador</b>. Para guardar com segurança ou levar para outro aparelho, use “Exportar backup” e depois “Importar backup”.</p>
+</main>
+<footer>Rede Nilo Supermercados</footer>
+
+<!-- Cadastrar / renomear grupo -->
+<div class="ov" id="gf" role="dialog" aria-modal="true"><div class="md fm"><button class="x" id="gfx" aria-label="Fechar">&times;</button>
+  <h3 id="gft">Cadastrar grupo</h3>
+  <label for="gf-nome">Nome do grupo</label><input type="text" id="gf-nome" placeholder="Ex.: Açougue" autocomplete="off">
+  <div class="erro" id="gf-err"></div>
+  <div class="ac"><button class="btn pri" id="gf-ok" type="button">Salvar</button><button class="btn" id="gf-cancel" type="button">Cancelar</button></div></div></div>
+
+<!-- Cadastrar / editar descrição -->
+<div class="ov" id="fm" role="dialog" aria-modal="true"><div class="md fm"><button class="x" id="fx" aria-label="Fechar">&times;</button>
+  <h3 id="ft">Cadastrar descrição</h3>
+  <label for="f-grp">Grupo</label><input type="text" id="f-grp" list="f-grps" placeholder="Ex.: Açougue" autocomplete="off"><datalist id="f-grps"></datalist>
+  <label for="f-tit">Nome da descrição</label><input type="text" id="f-tit" placeholder="Ex.: Açougueiro" autocomplete="off">
+  <label for="f-arq">Arquivo (PDF)</label><input type="file" id="f-arq" accept="application/pdf,.pdf"><small id="f-arq-i" style="color:#666"></small>
+  <div class="erro" id="f-err"></div>
+  <div class="ac"><button class="btn pri" id="f-ok" type="button">Salvar</button><button class="btn" id="f-cancel" type="button">Cancelar</button></div></div></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var BASE=[{"g": "Diretoria e Gerência", "i": ["Secretária Executiva", "Vice-Presidente", "Diretor Administrativo", "Diretor Comercial", "Diretor de Operações e RH", "Gerente Regional de Operações", "Gerentes de Loja", "Expansão", "Processos Internos"]}, {"g": "Contábil", "i": ["Gestor Contábil", "Auxiliar Administrativo", "Auxiliar de Contabilidade"]}, {"g": "Financeiro", "i": ["Gestor Financeiro", "Analista Financeiro", "Auxiliar Administrativo", "Auxiliar Financeiro"]}, {"g": "Jurídico", "i": ["Jurídico", "Contencioso", "Administrativo / Contratos"]}, {"g": "Compras", "i": ["Gerente de Compras", "Comprador", "Assistente de Logística", "Auxiliar de Compras"]}, {"g": "Pricing", "i": ["Enc. de Pricing", "Analista de Pricing", "Assistente de Pricing"]}, {"g": "Manutenção", "i": ["Enc. de Manutenção", "Comprador", "Auxiliar de Compras", "Técnico de Refrigeração", "Eletricista", "Manutenção Predial"]}, {"g": "Marketing", "i": ["Gestor de Marketing", "Analista de Comunicação", "Social Mídia", "Web Designer", "Tráfego Pago", "Locutor Comercial", "Assistente de Marketing"]}, {"g": "Gente e Gestão", "i": ["Gerente de Gente e Gestão", "Analista de Recursos Humanos", "Assistente de Recursos Humanos", "Auxiliar de Recursos Humanos"]}, {"g": "Departamento Pessoal", "i": ["Gerente de Departamento Pessoal", "Técnico de Segurança do Trabalho", "Assistente de Recursos Humanos", "Auxiliar de Recursos Humanos"]}, {"g": "TI", "i": ["Gestor TI", "Analista de Rede", "Analista TI", "Analista Infra TI", "Assistente TI"]}, {"g": "Qualidade", "i": ["Enc. Qualidade", "Auxiliar Administrativo", "Auxiliar de Limpeza"]}, {"g": "Auditoria", "i": ["Enc. de Auditoria", "Assistente de Auditoria"]}, {"g": "CFTV", "i": ["Enc. CFTV", "Operador CFTV", "Tec CFTV", "Supervisor Prev de Perdas", "Assistente de Prevenção de Perdas", "Motorista"]}, {"g": "Rotisseria", "i": ["Enc. de Rotisseria", "Cozinheira", "Salgadeira", "Auxiliar de Cozinha", "Auxiliar de Produção", "Balconista", "Auxiliar de MMP"]}, {"g": "Hortifruti", "i": ["Enc. de Hortifruti", "Repositor de Hortifruti"]}, {"g": "Reposição", "i": ["Enc. de Reposição", "Repositor de Mercadorias"]}, {"g": "Depósito", "i": ["Enc. Depósito", "Operador de Empilhadeira", "Auxiliar de Almoxarifado"]}, {"g": "Recebimento", "i": ["Enc. de Recebimento", "Conferente de Mercadorias", "Auxiliar Administrativo"]}, {"g": "Açougue", "i": ["Enc. de Açougue", "Açougueiro", "Auxiliar de Açougueiro", "Auxiliar de Limpeza"]}, {"g": "Padaria", "i": ["Enc. de Padaria", "Padeiro", "Confeiteiro", "Auxiliar de Padaria", "Auxiliar de Limpeza", "Balconista"]}, {"g": "Cartazeamento", "i": ["Analista de Cartazeamento", "Auxiliar Administrativo"]}, {"g": "Frente de Caixa", "i": ["Enc. de Frente de Caixa", "Fiscal de Caixa", "Operador de Caixa", "Atendente de Supermercado", "Recepcionista"]}, {"g": "Televendas", "i": ["Enc. Televendas", "Auxiliar Administrativo", "Separadores"]}, {"g": "Fiambreria", "i": ["Enc. de Fiambreria", "Auxiliar de Produção", "Repositor de Frios"]}];
+  var LISTA=(typeof DESCRITIVOS_LISTA!=='undefined'&&DESCRITIVOS_LISTA)?DESCRITIVOS_LISTA:[];
+  var DISP={};
+  var DB=null;
+  function abre(){return new Promise(function(ok,err){
+    if(DB)return ok(DB);
+    var r=indexedDB.open('nilo-descricoes',3);
+    r.onupgradeneeded=function(){var db=r.result;
+      if(!db.objectStoreNames.contains('d'))db.createObjectStore('d',{keyPath:'id'});
+      if(!db.objectStoreNames.contains('g'))db.createObjectStore('g',{keyPath:'id'});
+      if(!db.objectStoreNames.contains('c'))db.createObjectStore('c',{keyPath:'id'});};
+    r.onsuccess=function(){DB=r.result;ok(DB);};r.onerror=function(){err(r.error);};});}
+  function tx(st,m,fn){return abre().then(function(db){return new Promise(function(ok,err){
+    var t=db.transaction(st,m),s=t.objectStore(st),q=fn(s);
+    t.oncomplete=function(){ok(q&&q.result);};t.onerror=function(){err(t.error);};t.onabort=function(){err(t.error);};});});}
+  function lista(st){return tx(st,'readonly',function(s){return s.getAll();});}
+  function grava(st,r){return tx(st,'readwrite',function(s){return s.put(r);});}
+  function apaga(st,id){return tx(st,'readwrite',function(s){return s.delete(id);});}
+  function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
+  function limpa(s){return (s||'').replace(/^\s*grupo\s*[:\-]?\s+/i,'').replace(/\s+/g,' ').trim();}
+  function $(i){return document.getElementById(i);}
+  function novoId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  var descs=[],grps=[],LOC={},grupoAberto=null,editando=null,renomeando=false,busca='';
+
+  function slugC(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+  function exib(t){return t.replace(/^Enc\.\s+/,'Encarregado ');}
+  function urlDe(sl){return 'descritivos/'+sl+'.pdf';}
+  function temPdf(it){return !!DISP[it.slug]||!!LOC[it.slug];}
+  var ICO='<svg viewBox="0 0 24 24" fill="none" stroke="#072772" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4h6v3H9z" fill="#072772"/><path d="M8.5 12l1.5 1.5 3-3M8.5 18h7"/></svg>';
+  function verifica(){
+    var sl={};BASE.forEach(function(b){b.i.forEach(function(t){sl[slugC(t)]=1;});});
+    Object.keys(sl).forEach(function(k){
+      if(LISTA.indexOf(k)>=0){DISP[k]=true;return;}
+      if(location.protocol==='file:')return;
+      fetch(urlDe(k),{method:'HEAD'}).then(function(r){var ct=(r.headers.get('content-type')||'');if(r.ok&&ct.indexOf('pdf')>=0){DISP[k]=true;render();}}).catch(function(){});});}
+  function agrupa(){var m={};
+    function novo(n,base){return {nome:n,gid:null,base:!!base,itens:[],extra:[]};}
+    BASE.forEach(function(b){var k=norm(b.g);m[k]=novo(b.g,true);b.i.forEach(function(t){m[k].itens.push({titulo:exib(t),base:true,slug:slugC(t)});});});
+    grps.forEach(function(g){var n=limpa(g.nome),k=norm(n);if(!m[k])m[k]=novo(n);else m[k].gid=g.id;if(!m[k].gid)m[k].gid=g.id;});
+    descs.forEach(function(d){var n=limpa(d.grupo),k=norm(n);(m[k]=m[k]||novo(n)).extra.push(d);});
+    return Object.keys(m).map(function(k){var g=m[k];g.extra.sort(function(a,b){return a.titulo.localeCompare(b.titulo,'pt-BR');});g.itens=g.itens.concat(g.extra);return g;})
+      .sort(function(a,b){return a.nome.localeCompare(b.nome,'pt-BR');});}
+  function garanteGrupo(nome){var k=norm(nome);
+    if(grps.some(function(g){return norm(limpa(g.nome))===k;}))return Promise.resolve();
+    var r={id:novoId(),nome:nome,criado:new Date().toISOString()};return grava('g',r);}
+  function carrega(){return Promise.all([lista('d'),lista('g'),lista('c')]).then(function(x){descs=x[0]||[];grps=x[1]||[];LOC={};(x[2]||[]).forEach(function(r){LOC[r.id]=r;});render();})
+    .catch(function(){$('contg').textContent='Não foi possível acessar o armazenamento deste navegador.';});}
+  var abertos={};
+  var OBJ=(typeof DESCRITIVOS_OBJETIVO!=='undefined'&&DESCRITIVOS_OBJETIVO)?DESCRITIVOS_OBJETIVO:{};
+  function feito(i){return i.base?temPdf(i):true;}
+  function render(){
+    var L=$('listaG');L.innerHTML='';var todos=agrupa();
+    var gs=todos.filter(function(g){return !busca||norm(g.nome).indexOf(busca)>=0||g.itens.some(function(i){return norm(i.titulo).indexOf(busca)>=0;});});
+    var tot=0,ok=0;todos.forEach(function(g){g.itens.forEach(function(i){tot++;if(feito(i))ok++;});});
+    $('contg').textContent=todos.length+' grupos · '+ok+' de '+tot+' descritivos elaborados';
+    if(!gs.length){L.innerHTML='<p class="vazio">Nenhum grupo ou descrição encontrado.</p>';return;}
+    gs.forEach(function(g){
+      var k=norm(g.nome),aberto=!!abertos[k]||(!!busca&&g.itens.some(function(i){return norm(i.titulo).indexOf(busca)>=0;}));
+      var no=document.createElement('div');no.className='no'+(aberto?' on':'');
+      var h=document.createElement('button');h.type='button';h.className='g';h.setAttribute('aria-expanded',aberto?'true':'false');
+      var car=document.createElement('span');car.className='car';car.textContent='▸';
+      var tx=document.createElement('span');tx.className='gt';
+      var t=document.createElement('b');t.textContent='Grupo: '+g.nome;
+      var feitos=g.itens.filter(feito).length;
+      var n=document.createElement('span');n.className='n';
+      n.textContent=g.itens.length?(g.itens.length+(g.itens.length===1?' descrição':' descrições')+' · '+feitos+' elaborada'+(feitos===1?'':'s')):'Nenhuma descrição ainda';
+      tx.appendChild(t);tx.appendChild(n);h.appendChild(car);h.appendChild(tx);
+      h.onclick=function(){abertos[k]=!aberto;if(abertos[k])grupoAberto=g.nome;render();};
+      no.appendChild(h);
+      if(aberto){
+        var r=document.createElement('div');r.className='ram';
+        if(!g.itens.length){var v=document.createElement('div');v.className='vazio';v.textContent='Nenhuma descrição neste grupo ainda.';r.appendChild(v);}
+        g.itens.forEach(function(d){r.appendChild(itemEl(d));});
+        var ac=document.createElement('div');ac.className='ac acg';
+        var ad=document.createElement('button');ad.type='button';ad.className='btn pri';ad.textContent='+ Adicionar descrição';ad.onclick=function(){grupoAberto=g.nome;abreForm(null,g.nome);};ac.appendChild(ad);
+        if(!g.base){
+          var rn=document.createElement('button');rn.type='button';rn.className='btn';rn.textContent='Renomear grupo';rn.onclick=function(){grupoAberto=g.nome;renomeando=true;abreGrupoForm(g.nome);};ac.appendChild(rn);
+          var dl=document.createElement('button');dl.type='button';dl.className='btn perigo';dl.textContent='Excluir grupo';dl.onclick=function(){excluiGrupo(g);};ac.appendChild(dl);}
+        r.appendChild(ac);no.appendChild(r);}
+      L.appendChild(no);});}
+  $('qg').addEventListener('input',function(e){busca=norm(e.target.value);render();});
+
+  function itemEl(d){var e=document.createElement('div');e.className='item';
+    if(d.base){
+      var ok=temPdf(d),bb=document.createElement('b');bb.textContent=d.titulo;
+      if(ok){var ic=document.createElement('span');ic.className='ico';ic.innerHTML=ICO;bb.appendChild(ic);}
+      e.appendChild(bb);
+      var rl=LOC[d.slug],ob=(rl&&rl.objetivo)||OBJ[d.slug];
+      if(ok&&ob){var op=document.createElement('p');op.className='obj';op.textContent=ob;e.appendChild(op);}
+      var ss=document.createElement('small');ss.textContent=ok?'Descritivo disponível':'Em elaboração';e.appendChild(ss);
+      if(ok){var aa=document.createElement('div');aa.className='ac';
+        if(rl){
+          var o1=document.createElement('button');o1.type='button';o1.className='btn pri';o1.textContent='Abrir PDF';o1.onclick=function(){var u=URL.createObjectURL(rl.blob);window.open(u,'_blank');setTimeout(function(){URL.revokeObjectURL(u);},60000);};
+          var o2=document.createElement('button');o2.type='button';o2.className='btn';o2.textContent='Baixar';o2.onclick=function(){var u=URL.createObjectURL(rl.blob),a=document.createElement('a');a.href=u;a.download=rl.arquivo||(d.slug+'.pdf');document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},5000);};
+          aa.appendChild(o1);aa.appendChild(o2);
+        }else{
+          var l=document.createElement('a');l.className='btn pri';l.href=urlDe(d.slug);l.target='_blank';l.rel='noopener';l.textContent='Abrir PDF';
+          var l2=document.createElement('a');l2.className='btn';l2.href=urlDe(d.slug);l2.setAttribute('download',d.slug+'.pdf');l2.textContent='Baixar';
+          aa.appendChild(l);aa.appendChild(l2);}
+        e.appendChild(aa);}
+      else e.classList.add('pend');
+      return e;}
+    var b=document.createElement('b');b.textContent=d.titulo;var s=document.createElement('small');s.textContent=d.arquivo+' · '+Math.max(1,Math.round(d.tamanho/1024))+' KB';
+    var a=document.createElement('div');a.className='ac';
+    var o=document.createElement('button');o.type='button';o.className='btn pri';o.textContent='Abrir PDF';o.onclick=function(){var u=URL.createObjectURL(d.blob);window.open(u,'_blank');setTimeout(function(){URL.revokeObjectURL(u);},60000);};
+    var ed=document.createElement('button');ed.type='button';ed.className='btn';ed.textContent='Editar';ed.onclick=function(){abreForm(d);};
+    var ex=document.createElement('button');ex.type='button';ex.className='btn perigo';ex.textContent='Excluir';
+    ex.onclick=function(){if(confirm('Excluir “'+d.titulo+'”? Esta ação não pode ser desfeita.'))apaga('d',d.id).then(carrega);};
+    a.appendChild(o);a.appendChild(ed);a.appendChild(ex);e.appendChild(b);e.appendChild(s);e.appendChild(a);return e;}
+  function abreGrupo(nome){grupoAberto=nome;abertos[norm(nome)]=true;render();}
+  function excluiGrupo(g){
+    if(!confirm('Excluir o grupo “'+g.nome+'”'+(g.itens.length?' e suas '+g.itens.length+' descrição(ões)':'')+'? Esta ação não pode ser desfeita.'))return;
+    var k=norm(g.nome),ps=[];descs.forEach(function(d){if(norm(limpa(d.grupo))===k)ps.push(apaga('d',d.id));});
+    grps.forEach(function(x){if(norm(limpa(x.nome))===k)ps.push(apaga('g',x.id));});
+    Promise.all(ps).then(function(){delete abertos[k];grupoAberto=null;return carrega();});}
+
+  /* formulário de grupo */
+  function abreGrupoForm(nome){$('gft').textContent=renomeando?'Renomear grupo':'Cadastrar grupo';$('gf-nome').value=nome||'';$('gf-err').textContent='';$('gf').classList.add('on');setTimeout(function(){$('gf-nome').focus();},50);}
+  function fechaGrupoForm(){$('gf').classList.remove('on');renomeando=false;}
+  $('novoG').onclick=function(){renomeando=false;abreGrupoForm('');};$('gfx').onclick=fechaGrupoForm;$('gf-cancel').onclick=fechaGrupoForm;
+  $('gf-ok').onclick=function(){var n=limpa($('gf-nome').value),er=$('gf-err');
+    if(!n){er.textContent='Informe o nome do grupo.';return;}
+    var existe=agrupa().filter(function(g){return norm(g.nome)===norm(n);})[0];
+    if(renomeando){var ant=norm(grupoAberto);
+      if(existe&&norm(existe.nome)!==ant){er.textContent='Já existe um grupo com esse nome.';return;}
+      var ps=[];descs.forEach(function(d){if(norm(limpa(d.grupo))===ant){var r=Object.assign({},d);r.grupo=n;ps.push(grava('d',r));}});
+      var achou=false;grps.forEach(function(g){if(norm(limpa(g.nome))===ant){achou=true;var r=Object.assign({},g);r.nome=n;ps.push(grava('g',r));}});
+      if(!achou)ps.push(grava('g',{id:novoId(),nome:n,criado:new Date().toISOString()}));
+      Promise.all(ps).then(function(){delete abertos[ant];abertos[norm(n)]=true;grupoAberto=n;fechaGrupoForm();return carrega();}).catch(function(){er.textContent='Não foi possível salvar.';});return;}
+    if(existe){er.textContent='Já existe um grupo com esse nome.';return;}
+    grava('g',{id:novoId(),nome:n,criado:new Date().toISOString()}).then(function(){fechaGrupoForm();return carrega();}).catch(function(){er.textContent='Não foi possível salvar.';});};
+
+  /* formulário de descrição */
+  function abreForm(d,grupo){editando=d;$('ft').textContent=d?'Editar descrição':'Cadastrar descrição';
+    $('f-grp').value=d?limpa(d.grupo):(grupo||'');$('f-tit').value=d?d.titulo:'';$('f-arq').value='';$('f-err').textContent='';
+    $('f-arq-i').textContent=d?('Arquivo atual: '+d.arquivo+' (deixe em branco para manter)'):'';
+    var dl=$('f-grps');dl.innerHTML='';agrupa().forEach(function(g){var o=document.createElement('option');o.value=g.nome;dl.appendChild(o);});
+    $('fm').classList.add('on');setTimeout(function(){(grupo||d?$('f-tit'):$('f-grp')).focus();},50);}
+  function fechaForm(){$('fm').classList.remove('on');editando=null;}
+  $('novoD').onclick=function(){abreForm(null,'');};$('fx').onclick=fechaForm;$('f-cancel').onclick=fechaForm;
+  $('f-ok').onclick=function(){
+    var grp=limpa($('f-grp').value),tit=$('f-tit').value.trim(),f=$('f-arq').files[0],er=$('f-err');
+    if(!grp){er.textContent='Informe o grupo (ex.: Açougue).';return;}
+    if(!tit){er.textContent='Informe o nome da descrição.';return;}
+    if(!editando&&!f){er.textContent='Selecione o arquivo PDF.';return;}
+    if(f&&!(f.type==='application/pdf'||/\.pdf$/i.test(f.name))){er.textContent='O arquivo precisa ser um PDF.';return;}
+    if(f&&f.size>25*1024*1024){er.textContent='Arquivo acima de 25 MB.';return;}
+    var ex=agrupa().filter(function(g){return norm(g.nome)===norm(grp);})[0];if(ex)grp=ex.nome;
+    var r=editando?Object.assign({},editando):{id:novoId(),criado:new Date().toISOString()};
+    r.titulo=tit;r.grupo=grp;if(f){r.blob=f;r.arquivo=f.name;r.tipo='application/pdf';r.tamanho=f.size;}
+    garanteGrupo(grp).then(function(){return grava('d',r);}).then(function(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();fechaForm();grupoAberto=grp;return Promise.all([lista('d'),lista('g')]).then(function(x){descs=x[0];grps=x[1];render();abreGrupo(grp);});})
+      .catch(function(){er.textContent='Não foi possível salvar (armazenamento do navegador indisponível ou cheio).';});};
+
+  /* backup */
+  function b64(blob){return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]);};r.readAsDataURL(blob);});}
+  $('exp').onclick=function(){Promise.all([lista('d'),lista('g'),lista('c')]).then(function(x){var r=x[0],g=x[1],cc=x[2]||[];if(!r.length&&!g.length&&!cc.length){alert('Não há dados para exportar.');return;}
+    return Promise.all(cc.map(function(d){return b64(d.blob).then(function(s){var o=Object.assign({},d);delete o.blob;o.dados=s;return o;});})).then(function(cl){return Promise.all(r.map(function(d){return b64(d.blob).then(function(s){var o=Object.assign({},d);delete o.blob;o.dados=s;return o;});})).then(function(l){
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({versao:3,grupos:g,descricoes:l,cargos:cl})],{type:'application/json'}));
+      a.download='backup_descricoes_nilo_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();});});});};
+  $('imp').onchange=function(e){var f=e.target.files[0];if(!f)return;
+    f.text().then(function(t){var j=JSON.parse(t),l=j.descricoes||[],g=j.grupos||[],cl=j.cargos||[];
+      return Promise.all(g.map(function(x){return grava('g',x);}).concat(l.map(function(d){var bin=atob(d.dados),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+        var r=Object.assign({},d);delete r.dados;r.blob=new Blob([u],{type:'application/pdf'});return grava('d',r);})).concat(cl.map(function(d){var bin=atob(d.dados),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);var r=Object.assign({},d);delete r.dados;r.blob=new Blob([u],{type:'application/pdf'});return grava('c',r);}))).then(function(){alert((g.length+l.length+cl.length)+' registro(s) importado(s).');return carrega();});})
+    .catch(function(){alert('Arquivo de backup inválido.');}).then(function(){e.target.value='';});};
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
+    if($('fm').classList.contains('on'))fechaForm();else if($('gf').classList.contains('on'))fechaGrupoForm();});
+  verifica();
+  carrega();
+  if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+})();
+</script>
+</body>
+</html>
